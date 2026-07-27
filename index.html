@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Schedule Planner</title>
+<meta name="description" content="A simple daily planner and activity tracker — plan your day on a visual board and keep your routine on track.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%93%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f5ead8; --surface:#ebddc5; --text:#201e1d;
+    --accent:#c67139; --accent2:#7a8a5e;
+    --div:color-mix(in srgb,#201e1d 16%,transparent);
+    --n600:#82796a; --n700:#645c50;
+    --a100:#fff2eb; --a200:#ffe1d0; --a700:#8c491a;
+    --s200:#e1eecc; --s700:#56633f;
+    --fh:"PT Serif",Georgia,"Times New Roman",serif;
+    --fb:"PT Serif",Georgia,"Times New Roman",serif;
+    --sh-sm:0 1px 2px color-mix(in srgb,#2e2b25 14%,transparent);
+    --sh-md:0 3px 12px color-mix(in srgb,#2e2b25 15%,transparent);
+    --sh-lg:0 14px 36px color-mix(in srgb,#2e2b25 20%,transparent);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--fb);
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+    min-height:100vh;display:flex;flex-direction:column;}
+
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:64px 24px 40px;flex:1;}
+
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--n600);
+    font-weight:700;margin:0 0 14px;}
+  h1{font-family:var(--fh);font-weight:700;font-size:38px;line-height:1.15;margin:0 0 14px;}
+  .lede{font-size:17px;color:color-mix(in srgb,var(--text) 78%,transparent);margin:0 0 40px;max-width:52ch;}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;
+    background:var(--bg);border:1px solid color-mix(in srgb,var(--text) 9%,transparent);
+    border-radius:26px;box-shadow:var(--sh-md);padding:24px 24px 22px;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:color-mix(in srgb,var(--accent) 45%,transparent);}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .badge{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-sm);}
+  .badge.plan{background:var(--a200);color:var(--a700);}
+  .badge.track{background:var(--s200);color:var(--s700);}
+  .badge svg{width:26px;height:26px;}
+
+  .card h2{font-family:var(--fh);font-weight:700;font-size:21px;margin:0;}
+  .card p{margin:0;font-size:14.5px;color:color-mix(in srgb,var(--text) 66%,transparent);flex:1;}
+  .go{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--accent);}
+  .go .arw{transition:transform .16s ease;}
+  .card:hover .go .arw{transform:translateX(4px);}
+
+  .note{margin-top:34px;font-size:13.5px;color:color-mix(in srgb,var(--text) 60%,transparent);
+    background:color-mix(in srgb,var(--surface) 55%,var(--bg));
+    border:1px solid color-mix(in srgb,var(--text) 8%,transparent);
+    border-radius:16px;padding:14px 18px;display:flex;gap:10px;align-items:flex-start;}
+  .note svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--n700);}
+  .note b{color:var(--text);}
+
+  footer{text-align:center;padding:20px;font-size:12.5px;color:color-mix(in srgb,var(--text) 46%,transparent);}
+
+  @media (max-width:600px){
+    .wrap{padding:44px 18px 30px;}
+    h1{font-size:30px;}
+    .lede{font-size:16px;margin-bottom:30px;}
+    .cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Daily schedule planner</p>
+  <h1>Plan your day. Keep your routine on track.</h1>
+  <p class="lede">Two small, focused tools for organising your day — no sign-up, nothing to install. Pick one to get started.</p>
+
+  <div class="cards">
+    <a class="card" href="./day-planner.html">
+      <span class="badge plan" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>
+        </svg>
+      </span>
+      <h2>Day Planner</h2>
+      <p>Lay out your day as a visual board — drag tasks around, link them together, and check things off as you go.</p>
+      <span class="go">Open planner <span class="arw" aria-hidden="true">&rarr;</span></span>
+    </a>
+
+    <a class="card" href="./activity-tracker.html">
+      <span class="badge track" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>
+        </svg>
+      </span>
+      <h2>Activity Tracker</h2>
+      <p>Follow your daily routine block by block, tick off what's done, and watch your weekly progress fill up.</p>
+      <span class="go">Open tracker <span class="arw" aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+    </svg>
+    <div>Your data is saved in <b>this browser only</b> — it isn't sent anywhere. Use the <b>Backup</b> button inside each tool to export a copy, or to move your data to another device.</div>
+  </div>
+</main>
+
+<footer>Made for organising the everyday.</footer>
+</body>
+</html>

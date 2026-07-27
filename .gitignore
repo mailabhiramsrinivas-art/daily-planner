@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Local backups / design artifacts — not part of the published site
+*.zip
+Daily Planner Interface/
