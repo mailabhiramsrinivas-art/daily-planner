@@ -172,6 +172,15 @@
   .backup-menu button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--ink);
     background:transparent;border:none;border-radius:8px;padding:9px 12px;cursor:pointer;}
   .backup-menu button:hover{background:#f4f2ec;color:var(--ink);}
+  .sharebar{display:inline-flex;align-items:center;gap:8px;}
+  .share-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:7px 12px;cursor:pointer;}
+  .share-btn:hover{background:#f4f2ec;}
+  .share-btn-primary{background:var(--anchor);border-color:var(--anchor);color:#fff;}
+  .share-btn-primary:hover{background:#0c5a47;color:#fff;}
+  .share-status{font-size:12px;color:var(--ink2);white-space:nowrap;}
+  .share-view #content{pointer-events:none;}
+  .share-view .cmdbar,.share-view .cmdmeta,.share-view .cmdchips,.share-view #editToggle{display:none!important;}
+  .share-edit .backup,.share-view .backup{display:none!important;}
 </style>
 </head>
 <body>
@@ -181,6 +190,7 @@
       <h1>Activity tracker</h1>
       <div style="display:flex;align-items:center;gap:14px">
         <div class="today" id="todayLabel"></div>
+        <div id="shareControls" class="sharebar"></div>
         <div class="backup">
           <button class="btn" id="backupBtn" type="button" aria-haspopup="true" aria-expanded="false">⇅ Backup</button>
           <div class="backup-menu" id="backupMenu" role="menu">
@@ -221,7 +231,7 @@
 </div>
 
 <script>
-(function(){
+window.__APP_MAIN__=(function(){
   var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   var ABBR=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   var CATS=[["anchor","Anchor"],["focus","Focus"],["calls","Calls"],["routine","Routine"]];
@@ -258,9 +268,9 @@
   function clone(o){return JSON.parse(JSON.stringify(o));}
   var template, rotation, state={}, editing=false, flash=[];
   try{template=JSON.parse(localStorage.getItem("tracker_tmpl_v2"));}catch(e){}
-  if(!template||!template.length)template=clone(defTemplate);
+  if(!template||!template.length)template=[];              // blank start; "Reset to default" restores the sample
   try{rotation=JSON.parse(localStorage.getItem("tracker_rot_v2"));}catch(e){}
-  if(!rotation)rotation=clone(defRotation);
+  if(!rotation)rotation={};
   try{state=JSON.parse(localStorage.getItem("tracker_state")||"{}");}catch(e){state={};}
 
   function saveState(){try{localStorage.setItem("tracker_state",JSON.stringify(state));}catch(e){}}
@@ -608,8 +618,10 @@
   document.getElementById("editToggle").addEventListener("click",function(){editing=!editing;render();});
   document.getElementById("todayLabel").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
   render();
-})();
+});
 </script>
+<script>window.__SHARE_CFG__={app:"activity-tracker",prefix:"tracker_"};</script>
+<script src="/share.js"></script>
 <script>
 /* Data backup — export/import all Activity Tracker data (tracker_* keys) as a JSON file */
 (function(){
