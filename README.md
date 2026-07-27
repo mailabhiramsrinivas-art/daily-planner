@@ -1,25 +1,36 @@
 # Daily Schedule Planner
 
-Two small, self-contained web tools for organising your day:
+Two small web tools for planning your day, with shareable live links:
 
-- **Day Planner** (`day-planner.html`) — lay out your day as a visual board of tasks you can drag, link together, and check off.
-- **Activity Tracker** (`activity-tracker.html`) — follow your daily routine block by block and watch your weekly progress fill up.
+- **Day Planner** (`day-planner.html`) — a visual board of task "dots" you drag and arrange.
+- **Activity Tracker** (`activity-tracker.html`) — a time-block daily checklist.
 
-Open `index.html` to choose a tool.
+Open `index.html` to pick a tool. Each one starts **blank**.
 
 ## Live site
 
-**https://mailabhiramsrinivas-art.github.io/daily-planner/**
+**https://daily-planner-dea.pages.dev/**
 
-## How your data is stored
+## How it works
 
-Everything is saved in your browser's `localStorage` — on your device only. Nothing is sent to a server and there's no sign-up. Because of that:
+- You start on a blank planner and build your day (kept in your browser as you go).
+- Click **Save & get link** to store it and get a personal link like `…/s/ab12cd`.
+- Reopen that link on any device to keep editing — the browser that created it holds a
+  secret edit key — or share it so others can **view** your schedule (read-only).
 
-- Data does **not** sync between devices or browsers.
-- Clearing your browser's site data will erase it.
+## Architecture
 
-Use the **Backup** button inside each tool to **Export** your data to a JSON file, then **Import** it later or on another device.
+- **Frontend:** plain static HTML/CSS/JS, no build step. `share.js` adds the sharing layer
+  (blank local start, or load a schedule by `?s=<id>` in view/edit mode with debounced sync).
+- **Backend:** Cloudflare Pages Functions in `/functions` + a Cloudflare KV namespace
+  (`SCHEDULES`). Each schedule stores a public id and a hashed edit key, so only the creator
+  can update it while anyone with the link can view.
+- Hosted on **Cloudflare Pages** (project `daily-planner`).
 
-## Tech
+## Updating the live site
 
-Plain static HTML / CSS / JavaScript — no build step and no dependencies (the Day Planner loads the PT Serif web font from Google Fonts). Any static host works; this repo is set up for GitHub Pages.
+Edit files, then redeploy (needs `wrangler login` once; the KV binding lives in `wrangler.toml`):
+
+```bash
+wrangler pages deploy
+```

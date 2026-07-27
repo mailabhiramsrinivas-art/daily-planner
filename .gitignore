@@ -4,3 +4,7 @@
 # Local backups / design artifacts — not part of the published site
 *.zip
 Daily Planner Interface/
+
+# Tooling / local state
+node_modules/
+.wrangler/
